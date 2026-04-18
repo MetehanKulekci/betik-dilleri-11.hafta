@@ -1,0 +1,155 @@
+https://www.w3schools.com/bash/bash_variables.php 
+name="John Doe"
+echo "Hello, $name!"
+number=42
+echo "The number is $number"
+
+touch isim.sh
+
+echo "İsmini gir"
+read ad
+echo "Yaşını gir"
+read yas
+echo "$ad sen $yas yaşındasın"
+
+-----------------------------------------------------------------------
+
+# If...elif...else statement
+echo "1. sayıyı giriniz"
+read sayi1
+echo "2. sayıyı giriniz"
+read sayi2
+echo "4 işlemden hangisini yapmak istersiniz \n 1 - Toplama 2 - Çıkarma  3 - Çarpma 4 - BÖlme  "
+read islem
+ 
+if [ $islem -eq 1 ];then 
+  toplam=$((sayi1+sayi2))
+  echo "Cevap: $toplam "
+elif [$islem -eq 2];then
+  cikar=$((sayi1-sayi2))
+  echo "Cevap: $cikar"  
+elif [$islem -eq 3];then
+  carp=$((sayi1*sayi2))
+  echo "Cevap: $carp"
+elif [$islem -eq 4];then
+  bol=$((sayi1/sayi2))
+  echo "Cevap: $bol"
+else 
+  echo "hatalı!!!"
+fi
+
+
+
+----------------------------------------------------
+
+
+ If...elif...else statement
+echo "1. sayıyı giriniz"
+read sayi1
+echo "2. sayıyı giriniz"
+read sayi2
+echo "4 işlemden hangisini yapmak istersiniz \n 1 - Toplama 2 - Çıkarma  3 - Çarpma 4 - BÖlme  "
+read islem
+
+if [ $islem -eq 1 ];then
+  echo "Cevap: $((sayi1+sayi2)) "
+elif [$islem -eq 2];then
+  echo "Cevap: $((sayi1-sayi2))" 
+elif [$islem -eq 3];then
+  echo "Cevap: $((sayi1*sayi2))" 
+elif [$islem -eq 4];then
+  echo "Cevap: $((sayi1/sayi2))" 
+else 
+  echo "hatalı!!"
+fi
+
+
+--------------------------------------------------------------------
+#mantıksal operatör
+
+echo "1. sayıyı 1 veya 0 olarak gir"
+ read a 
+echo "2. sayıyı 1 veya 0 olarak gir"
+ read b
+echo "Mantıksal operatör için bir değer giriniz 1-&& 2-|| 3-!"
+ read c
+
+if [ $c -eq 1 ];then
+ And=$((a && b))
+ echo "And: $And"
+elif [ $c -eq '2' ];then
+ Or=$((a || b))
+ echo "Or : $Or"
+elif [ $c -eq '3' ];then
+ Not=$((!(a+b)))
+ echo "Not: $Not"
+else 
+ echo "Hatalı!!!"
+fi 
+
+------------------------------------------------------------------------------------------
+echo "sayi1 girin:"
+read a
+echo "sayi2 girin:"
+read b
+echo " islem sec: 1-and 2-or 3-not"
+read k
+if [ $k -eq '1' ];then
+	echo $((a&&b))
+elif [ $k -eq '2' ];then
+	echo $((a||b))
+elif [ $k -eq '3' ];then
+	echo " islem sec: 1-and 2-or 3-sayi1 4-sayi2"
+	read kk
+	if [ $kk -eq '1' ];then
+		echo $((!(a&&b)))
+	elif [ $kk -eq '2' ];then
+		echo $((!(a||b)))
+	elif [ $kk -eq '3' ];then
+		echo $((!(a)))
+	elif [ $kk -eq '4' ];then
+		echo $((!(b)))
+	fi
+fi
+
+
+
+-------------------------------------------------------------------
+HATALI KOD 
+
+echo "1. sayıyı 1 veya 0 olarak gir"
+ read a 
+echo "2. sayıyı 1 veya 0 olarak gir"
+ read b
+echo "Mantıksal operatör için bir değer giriniz 1-&& 2-|| 3-!"
+ read c
+
+if [ $c -eq '1' ];then
+ And=$((a && b))
+ echo "And: $And"
+elif [ $c -eq '2' ];then
+ Or=$((a || b))
+ echo "Or : $Or"
+elif [ $c -eq '3' ];then
+  echo " islem sec: 1-Sayı1 2-Sayı2 3-And 4-Or"
+   read not
+   if[ $not -eq '1' ];then
+    echo "NOT: $((!a))"
+   elif[ $not -eq '2' ];then 
+    echo "NOT: $((!b))"
+   elif[ $not -eq '3' ];then 
+    echo "NOT: $((!(a&&b)))" 
+   elif[ $not -eq '4' ];then 
+    echo "NOT: $((!(a || b)))"
+   else
+    echo "Hatalı!!!"
+   fi 
+  else 
+   echo "Hatalı!!!"
+fi 
+
+
+
+
+
+
